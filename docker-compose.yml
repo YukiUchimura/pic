@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  sdxl_instantid_worker:
+    build:
+      context: . # Project root
+      dockerfile: docker/Dockerfile # Path to the Dockerfile
+    container_name: sdxl_instantid_service
+    ports:
+      - "7860:8000" # Host port 7860 → container 8000
+    volumes:
+      - F:/ai_models/hf_cache:/app/models_hf    # ← モデルキャッシュ
+      - F:/ai_models/outputs:/app/outputs       # ← 出力画像/メタ情報（なければ自動作成）
+      - F:/ai_models/uploads:/app/uploads       # ← アップロード一時ファイル等
+    environment:
+      - MODEL_CACHE_DIR=/app/models_hf
+      # - NVIDIA_VISIBLE_DEVICES=all
+      # - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

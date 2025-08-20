@@ -1,0 +1,25 @@
+# Ignore python cache and artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+build/
+dist/
+*.egg-info/
+
+# Ignore virtual environments
+.venv/
+venv/
+env/
+
+# Ignore IDE/editor specific files
+.vscode/
+.idea/
+
+# Large files and outputs to ignore
+models_hf/
+uploads/
+outputs/
+test_images/
+test_output.png
+download_new_models.py.bak
